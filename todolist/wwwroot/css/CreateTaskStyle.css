@@ -1,0 +1,96 @@
+﻿/* Form Card Settings */
+.form-card {
+    background-color: #ffffff;
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    width: 90%;
+    max-width: 600px; /* فورم كننة وملمومة */
+}
+
+.create-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+    .form-group label {
+        font-weight: 600;
+        color: #636e72;
+        font-size: 0.95rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        padding: 12px;
+        border: 1px solid #dfe6e9;
+        border-radius: 10px;
+        outline: none;
+        transition: 0.3s;
+    }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #0984e3;
+            box-shadow: 0 0 0 3px rgba(9, 132, 227, 0.1);
+        }
+
+/* صف يحتوي على عنصرين (Deadline و File) */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.file-input {
+    padding: 10px !important;
+    background: #f8f9fa;
+}
+
+/* الأزرار تحت */
+.form-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.btn-save {
+    background-color: #0984e3;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    flex: 2;
+    transition: 0.3s;
+}
+
+    .btn-save:hover {
+        background-color: #0773c5;
+        transform: translateY(-2px);
+    }
+
+.btn-cancel {
+    background-color: #dfe6e9;
+    color: #636e72;
+    text-decoration: none;
+    padding: 12px 30px;
+    border-radius: 10px;
+    font-weight: 600;
+    text-align: center;
+    flex: 1;
+    transition: 0.3s;
+}
+
+    .btn-cancel:hover {
+        background-color: #b2bec3;
+        color: #2d3436;
+    }

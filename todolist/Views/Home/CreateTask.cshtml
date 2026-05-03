@@ -1,0 +1,40 @@
+﻿@{
+    ViewData["Title"] = "Add New Task";
+}
+<link rel="stylesheet" href="~/css/CreateTaskStyle.css" asp-append-version="true" />
+<div class="hero-section">
+    <div class="form-card">
+        <div class="card-header">
+            <h2 class="card-title">Create New Task</h2>
+        </div>
+
+        <form action="/Home/CreateTask" method="post" enctype="multipart/form-data" class="create-form">
+            <div class="form-group">
+                <label for="title">Task Title</label>
+                <input type="text" id="title" name="title" placeholder="What needs to be done?" required>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" name="description" rows="4" placeholder="Add more details..."></textarea>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="deadline">Deadline</label>
+                    <input type="date" id="deadline" name="deadline" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="file">Attachment</label>
+                    <input type="file" id="file" name="file" class="file-input">
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-save">Save Task</button>
+                <a href="/Home/Tasks" class="btn-cancel">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>

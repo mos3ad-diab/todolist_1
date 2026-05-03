@@ -1,0 +1,110 @@
+﻿@model IEnumerable<ListItem>
+@{
+    ViewData["Title"] = "Tasks List";
+}
+
+
+<link rel="stylesheet" href="~/css/taskStyle.css" asp-append-version="true" />
+
+
+<div class="hero-section">
+    <div class="tasks-card">
+        <!-- Header -->
+        <div class="card-header">
+            <h2 class="card-title">Your Tasks</h2>
+            <a asp-controller="Home" asp-action="CreateTask" class="btn-add-task">
+                <span>+</span> Add New Task
+            </a>
+        </div>
+
+        <!-- Search / Filter -->
+        <div class="search-container">
+            <form class="search-form" method="get" asp-action="Tasks">
+                <div class="input-group">
+                    <label>Filter by Date:</label>
+                    <input type="date" class="input-date" name="deadlineSearch" />
+                </div>
+                <button type="submit" class="btn-search">Search</button>
+                <a asp-action="Tasks" class="btn-clear">Clear</a>
+            </form>
+        </div>
+
+        <!-- Table -->
+        <div class="table-responsive">
+            <table class="tasks-table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Description</th>
+                        <th>Deadline</th>
+                        <th>File</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var task in Model)
+                        {
+                            <tr>
+                                <td>@task.title</td>
+                                <td class="desc-cell">@task.description</td>
+                                <td>@task.deadline.ToString("yyyy-MM-dd")</td>
+                                <td>
+                                    @if (!string.IsNullOrEmpty(task.fileName))
+                                    {
+                                        <a href="~/uploads/@task.fileName" class="file-link" download>Download</a>
+                                    }
+                                    else
+                                    {
+                                        <span class="no-file">No file</span>
+                                    }
+                                </td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <a asp-action="Edit" asp-route-id="@task.Id" class="btn-edit">Edit</a>
+
+                                        <form asp-action="Delete" asp-route-id="@task.Id" method="post"
+                                              onsubmit="return confirm('Are you sure you want to delete this task?')">
+                                            <button type="submit" class="btn-delete">Delete</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" style="padding: 30px; color: #636e72;">No tasks found. Start by adding one!</td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+            <div class="d-flex justify-content-center align-items-center">
+                <nav aria-label="Page navigation example">
+                    <ul class="pagination">
+                        <li class="page-item @(ViewBag.CurrentPage==1 ? "disabled" : "")">
+                            <a class="page-link" href="@Url.Action("Tasks", new { page = ViewBag.CurrentPage-1, deadlineSearch = Context.Request.Query["deadlineSearch"] })">Previous</a>
+                            </li>
+                        @for (int i = 1; i <= ViewBag.totalBages;i++)
+                        {
+                        
+                            <li class="page-item"><a class="page-link" href="@Url.Action("Tasks", new { page = i, deadlineSearch = Context.Request.Query["deadlineSearch"] })">@i</a></li>
+                            
+                        }
+                        <li class="page-item @(ViewBag.CurrentPage == ViewBag.totalBages ? "disabled" : "")">
+                            <a class="page-link" href="@Url.Action("Tasks", new { page = ViewBag.CurrentPage+1, deadlineSearch = Context.Request.Query["deadlineSearch"] })">Next</a>
+                            </li>
+                       
+                        
+                    </ul>
+                </nav>
+
+            </div>
+            
+        </div>
+    </div>
+</div>
